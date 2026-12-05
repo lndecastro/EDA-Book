@@ -4,11 +4,11 @@
 
 {download}`Download as a PDF <EDA_Book_Corrections_and_Clarifications.pdf>`
 
-There are 68 entries in five categories. Within each category the entries are in page order; the IDs (E01–E68) follow the page order of the whole list and are used in the notebooks, where each corrected listing is marked with its ID.
+There are 69 entries in five categories. Within each category the entries are in page order; the IDs (E01–E68, plus E44a) follow the page order of the whole list and are used in the notebooks, where each corrected listing is marked with its ID.
 
 - **[Corrections](#corrections)** (33): Statements, values or formulas that need correction.
 - **[Clarifications](#clarifications)** (9): Text that is correct but imprecise, incomplete, or easy to misread.
-- **[Notation](#notation)** (5): Symbols changed for consistency.
+- **[Notation](#notation)** (6): Symbols changed for consistency.
 - **[Code updates](#code-updates)** (6): Changes to code listings and their printed outputs.
 - **[Editorial](#editorial)** (15): Typos, misspelled names, and labels.
 
@@ -19,7 +19,7 @@ Statements, values or formulas that need correction.
 
 | ID | Page | Location | Printed | Correction |
 |---|---|---|---|---|
-| <a id="e07"></a>**E07** | 14 | Sec. 1.4.1 | "In the early 1950s, Norbert Wiener (1950) coined the term cybernetics". | "In 1948, Norbert Wiener coined the term cybernetics." Delete the reference Wiener (1950), which is not cited elsewhere. |
+| <a id="e07"></a>**E07** | 14 | Sec. 1.4.1 | "In the early 1950s, Norbert Wiener (1950) coined the term cybernetics". | "In 1948, Norbert Wiener (1948) coined the term cybernetics." In the References, replace Wiener (1950), which is not cited elsewhere, with: Wiener, N. (1948). *Cybernetics: Or Control and Communication in the Animal and the Machine*. The Technology Press, Cambridge, MA; John Wiley & Sons, New York. |
 | <a id="e08"></a>**E08** | 26 | Table 2.4 | Qualitative data described as "Non-statistical", "Subjective" and "Semi- or Unstructured". | Delete these three rows. Categorical data can be structured, objectively recorded and analyzed statistically (e.g., frequency tables, contingency tables, chi-square). |
 | <a id="e10"></a>**E10** | 27 | Sec. 2.3.4 | "static (stationary) or dynamic (non-stationary)". | Delete "(stationary)" and "(non-stationary)". A (weakly) stationary time series has a constant finite mean and variance, and an autocovariance that depends only on the lag; this is not the same as data that do not change. |
 | <a id="e12"></a>**E12** | 55 | Table 3.2 | Cumulative Frequency (%) for (13.32, 16.65] and (16.65, 19.98]: 55.32 and 40.81. | 30.56 and 55.32. In Code 3.2, value_counts() sorts by frequency, so add .sort_index() before cumsum(): ftable = pd.cut(SShape, fbins).value_counts().sort_index(). |
@@ -81,6 +81,7 @@ Symbols changed for consistency.
 | <a id="e14"></a>**E14** | 64 | Sec. 3.2.1.5, Eq. (3.4) | Inline sum Σᵢ (fᵢ · Xᵢ); n used for the number of classes. | Σᵢ (fᵢ · xᵢ), with xᵢ the class midpoint as defined in the same sentence. Use k for the number of classes (sums from i = 1 to k); n is reserved for the sample size. |
 | <a id="e28"></a>**E28** | 76 | Eq. (3.22) and the line after it | mᵢ = (1/n) Σ (xᵢ − x̄)ⁱ (i used as both index and power); "where x̄ is the mean of xᵢ = i, …, n". | mᵣ = (1/n) Σᵢ (xᵢ − x̄)ʳ, r = 2, 3; γ = m₃ / m₂^(3/2); "where x̄ is the mean of xᵢ, i = 1, …, n". |
 | <a id="e33"></a>**E33** | 78–82, 143–147 | Sec. 3.2.7.2, Figs. 3.6, 5.2–5.4 | "Kurtosis" and the same symbol β used both for kurtosis and for excess kurtosis. | The excess-kurtosis formula uses its own symbol, γ₂ = β₂ − 3, where β₂ is the kurtosis of Eq. (3.24). The values reported by SciPy and pandas, and those in Figs. 3.6 and 5.2–5.4, are excess kurtosis (normal = 0). |
+| <a id="e44a"></a>**E44a** | 86 | Sec. 3.4.1, Eq. (3.27) | Covariance defined with the divisor 1/n, while Code 3.15 uses `DataFrame.cov()`, whose default divisor is n − 1. | Replace 1/n with 1/(n − 1) (sample covariance), as computed by `DataFrame.cov()` and shown in the printed covariance matrix (e.g., var(FFMC) = 30.47; see [E24](#e24)). The Pearson correlation coefficient, Eq. (3.28), is unchanged. |
 | <a id="e64"></a>**E64** | 232 | Eq. (6.8) | Cᵢ = (1/N) Σ Cᵢ. | C̄ = (1/N) Σᵢ Cᵢ (average clustering coefficient). |
 
 (code-updates)=
